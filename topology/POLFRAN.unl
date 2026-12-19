@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<lab name="POLFRAN" version="1" scripttimeout="300" lock="1">
+  <topology>
+    <nodes>
+      <node id="1" name="FW-EDGE-OVH" type="qemu" template="pfsense" image="pfsense-2.7.2" console="vnc" cpu="1" cpulimit="0" ram="1024" ethernet="3" uuid="b068e08e-fcbf-44c9-bfa0-a540bb7d2110" qemu_options="-machine type=pc,accel=kvm -nographic -usbdevice tablet -boot order=dc -serial mon:stdio" qemu_version="2.12.0" qemu_arch="x86_64" qemu_nic="virtio-net-pci" delay="0" icon="Firewall-2D-Generic-S.svg" config="0" left="1074" top="318">
+        <interface id="0" name="e0" type="ethernet" network_id="1"/>
+        <interface id="1" name="e1" type="ethernet" network_id="2"/>
+      </node>
+      <node id="2" name="RTR-ISP" type="iol" template="iol" image="i86bi-linux-l3-adventerprisek9-15.4.1T.bin" ethernet="1" nvram="1024" ram="256" serial="0" console="" delay="0" icon="Router-2D-Gen-White-S.svg" config="0" left="738" top="312">
+        <interface id="0" name="e0/0" type="ethernet" network_id="2"/>
+        <interface id="16" name="e0/1" type="ethernet" network_id="4"/>
+        <interface id="32" name="e0/2" type="ethernet" network_id="5"/>
+        <interface id="48" name="e0/3" type="ethernet" network_id="3"/>
+      </node>
+      <node id="3" name="RTR-PRA" type="iol" template="iol" image="i86bi-linux-l3-adventerprisek9-15.4.1T.bin" ethernet="1" nvram="1024" ram="256" serial="0" console="" delay="0" icon="Router-2D-Gen-White-S.svg" config="0" left="819" top="210">
+        <interface id="0" name="e0/0" type="ethernet" network_id="6"/>
+        <interface id="16" name="e0/1" type="ethernet" network_id="8"/>
+        <interface id="32" name="e0/2" type="ethernet" network_id="15"/>
+        <interface id="48" name="e0/3" type="ethernet" network_id="5"/>
+      </node>
+      <node id="4" name="RTR-BP" type="iol" template="iol" image="i86bi-linux-l3-adventerprisek9-15.4.1T.bin" ethernet="1" nvram="1024" ram="256" serial="0" console="" delay="0" icon="Router-2D-Gen-White-S.svg" config="0" left="519" top="312">
+        <interface id="0" name="e0/0" type="ethernet" network_id="6"/>
+        <interface id="16" name="e0/1" type="ethernet" network_id="7"/>
+        <interface id="32" name="e0/2" type="ethernet" network_id="10"/>
+        <interface id="48" name="e0/3" type="ethernet" network_id="4"/>
+      </node>
+      <node id="5" name="RTR-BS" type="iol" template="iol" image="i86bi-linux-l3-adventerprisek9-15.4.1T.bin" ethernet="1" nvram="1024" ram="256" serial="0" console="" delay="0" icon="Router-2D-Gen-White-S.svg" config="0" left="819" top="411">
+        <interface id="0" name="e0/0" type="ethernet" network_id="7"/>
+        <interface id="16" name="e0/1" type="ethernet" network_id="8"/>
+        <interface id="32" name="e0/2" type="ethernet" network_id="16"/>
+        <interface id="48" name="e0/3" type="ethernet" network_id="3"/>
+      </node>
+      <node id="11" name="FW-BP-01" type="qemu" template="pfsense" image="pfsense-2.7.2" console="vnc" cpu="1" cpulimit="0" ram="1024" ethernet="3" uuid="edd0532f-bed0-49b0-9234-2958fdf9a1bd" qemu_options="-machine type=pc,accel=kvm -nographic -usbdevice tablet -boot order=dc -serial mon:stdio" qemu_version="2.12.0" qemu_arch="x86_64" qemu_nic="virtio-net-pci" delay="0" icon="Firewall.png" config="0" left="327" top="216">
+        <interface id="0" name="e0" type="ethernet" network_id="10"/>
+        <interface id="1" name="e1" type="ethernet" network_id="13"/>
+        <interface id="2" name="e2" type="ethernet" network_id="9"/>
+      </node>
+      <node id="6" name="FW-BP-02" type="qemu" template="pfsense" image="pfsense-2.7.2" console="vnc" cpu="1" cpulimit="0" ram="1024" ethernet="3" uuid="0f4bc9a7-71e3-4d25-b3a0-0b5e074a6d05" qemu_options="-machine type=pc,accel=kvm -nographic -usbdevice tablet -boot order=dc -serial mon:stdio" qemu_version="2.12.0" qemu_arch="x86_64" qemu_nic="virtio-net-pci" delay="0" icon="Firewall-2D-BrickBlue-S.svg" config="0" left="315" top="369">
+        <interface id="0" name="e0" type="ethernet" network_id="10"/>
+        <interface id="1" name="e1" type="ethernet" network_id="14"/>
+        <interface id="2" name="e2" type="ethernet" network_id="9"/>
+      </node>
+      <node id="7" name="FW-BS-01" type="qemu" template="pfsense" image="pfsense-2.7.2" console="vnc" cpu="1" cpulimit="0" ram="1024" ethernet="3" uuid="1293b204-8e77-4982-bf0a-51a193719b23" qemu_options="-machine type=pc,accel=kvm -nographic -usbdevice tablet -boot order=dc -serial mon:stdio" qemu_version="2.12.0" qemu_arch="x86_64" qemu_nic="virtio-net-pci" delay="0" icon="Firewall-2D-BrickBlue-S.svg" config="0" left="876" top="504">
+        <interface id="0" name="e0" type="ethernet" network_id="16"/>
+        <interface id="1" name="e1" type="ethernet" network_id="17"/>
+        <interface id="2" name="e2" type="ethernet" network_id="12"/>
+      </node>
+      <node id="8" name="FW-BS-02" type="qemu" template="pfsense" image="pfsense-2.7.2" console="vnc" cpu="1" cpulimit="0" ram="1024" ethernet="3" uuid="73394cd7-85be-4989-8d36-506b57459573" qemu_options="-machine type=pc,accel=kvm -nographic -usbdevice tablet -boot order=dc -serial mon:stdio" qemu_version="2.12.0" qemu_arch="x86_64" qemu_nic="virtio-net-pci" delay="0" icon="Firewall-2D-BrickBlue-S.svg" config="0" left="1134" top="516">
+        <interface id="0" name="e0" type="ethernet" network_id="16"/>
+        <interface id="1" name="e1" type="ethernet" network_id="18"/>
+        <interface id="2" name="e2" type="ethernet" network_id="12"/>
+      </node>
+      <node id="9" name="FW-PRA-01" type="qemu" template="pfsense" image="pfsense-2.7.2" console="vnc" cpu="1" cpulimit="0" ram="1024" ethernet="3" uuid="624b3e4e-2b60-4945-b091-2a4146920cd5" qemu_options="-machine type=pc,accel=kvm -nographic -usbdevice tablet -boot order=dc -serial mon:stdio" qemu_version="2.12.0" qemu_arch="x86_64" qemu_nic="virtio-net-pci" delay="0" icon="Firewall-2D-BrickBlue-S.svg" config="0" left="885" top="168">
+        <interface id="0" name="e0" type="ethernet" network_id="15"/>
+        <interface id="1" name="e1" type="ethernet" network_id="19"/>
+        <interface id="2" name="e2" type="ethernet" network_id="11"/>
+      </node>
+      <node id="10" name="FW-PRA-02" type="qemu" template="pfsense" image="pfsense-2.7.2" console="vnc" cpu="1" cpulimit="0" ram="1024" ethernet="3" uuid="f6268a4a-93cb-4ae0-b35b-3bae46d01af2" qemu_options="-machine type=pc,accel=kvm -nographic -usbdevice tablet -boot order=dc -serial mon:stdio" qemu_version="2.12.0" qemu_arch="x86_64" qemu_nic="virtio-net-pci" delay="0" icon="Firewall-2D-BrickBlue-S.svg" config="0" left="1092" top="162">
+        <interface id="0" name="e0" type="ethernet" network_id="15"/>
+        <interface id="1" name="e1" type="ethernet" network_id="20"/>
+        <interface id="2" name="e2" type="ethernet" network_id="11"/>
+      </node>
+      <node id="12" name="SW-BP" type="iol" template="iol" image="L2-ADVENTERPRISE-M-15.1-20140814.bin" ethernet="4" nvram="1024" ram="256" serial="0" console="" delay="0" icon="Switch L3.png" config="0" left="221" top="313">
+        <interface id="0" name="e0/0" type="ethernet" network_id="13"/>
+        <interface id="16" name="e0/1" type="ethernet" network_id="14"/>
+        <interface id="32" name="e0/2" type="ethernet" network_id="21"/>
+        <interface id="48" name="e0/3" type="ethernet" network_id="22"/>
+        <interface id="1" name="e1/0" type="ethernet" network_id="23"/>
+        <interface id="17" name="e1/1" type="ethernet" network_id="24"/>
+        <interface id="33" name="e1/2" type="ethernet" network_id="25"/>
+        <interface id="49" name="e1/3" type="ethernet" network_id="26"/>
+        <interface id="2" name="e2/0" type="ethernet" network_id="27"/>
+        <interface id="18" name="e2/1" type="ethernet" network_id="28"/>
+        <interface id="34" name="e2/2" type="ethernet" network_id="29"/>
+      </node>
+      <node id="13" name="SW-PRA" type="iol" template="iol" image="L2-ADVENTERPRISE-M-15.1-20140814.bin" ethernet="4" nvram="1024" ram="256" serial="0" console="" delay="0" icon="Switch L3.png" config="0" left="984" top="117">
+        <interface id="0" name="e0/0" type="ethernet" network_id="19"/>
+        <interface id="16" name="e0/1" type="ethernet" network_id="20"/>
+        <interface id="32" name="e0/2" type="ethernet" network_id="30"/>
+        <interface id="48" name="e0/3" type="ethernet" network_id="31"/>
+        <interface id="1" name="e1/0" type="ethernet" network_id="32"/>
+        <interface id="17" name="e1/1" type="ethernet" network_id="33"/>
+      </node>
+      <node id="14" name="SW-BS" type="iol" template="iol" image="L2-ADVENTERPRISE-M-15.1-20140814.bin" ethernet="4" nvram="1024" ram="256" serial="0" console="" delay="0" icon="Switch L3.png" config="0" left="1011" top="558">
+        <interface id="0" name="e0/0" type="ethernet" network_id="17"/>
+        <interface id="16" name="e0/1" type="ethernet" network_id="18"/>
+        <interface id="32" name="e0/2" type="ethernet" network_id="34"/>
+        <interface id="48" name="e0/3" type="ethernet" network_id="35"/>
+        <interface id="1" name="e1/0" type="ethernet" network_id="36"/>
+        <interface id="17" name="e1/1" type="ethernet" network_id="37"/>
+        <interface id="33" name="e1/2" type="ethernet" network_id="38"/>
+        <interface id="49" name="e1/3" type="ethernet" network_id="39"/>
+      </node>
+      <node id="16" name="SRV-BP-LINUX" type="qemu" template="debian" image="debian-30g" console="vnc" cpu="2" cpulimit="0" ram="2048" ethernet="1" uuid="e8df615b-2d91-4f9b-825d-0f7922d27ebb" qemu_options="-machine type=pc,accel=kvm -vga std -usbdevice tablet -boot order=cd -cpu host" qemu_version="4.1.0" qemu_arch="x86_64" qemu_nic="vmxnet3" delay="0" icon="zabbix.png" config="0" left="204" top="108">
+        <interface id="0" name="e0" type="ethernet" network_id="22"/>
+      </node>
+      <node id="18" name="SRV-VEEAM" type="qemu" template="winserver" image="winserver-2019" console="vnc" cpu="2" cpulimit="0" ram="5120" ethernet="1" uuid="8bd82b14-7886-43d9-b1eb-b29abdb68640" qemu_options="-machine type=pc,accel=kvm -cpu host,+fsgsbase -vga std -usbdevice tablet -boot order=dc -drive file=/opt/qemu/share/qemu/virtio-win-drivers.img,index=1,if=floppy,readonly" qemu_version="4.1.0" qemu_arch="x86_64" delay="0" icon="Server_storage.png" config="0" left="39" top="420">
+        <interface id="0" name="e0" type="ethernet" network_id="24"/>
+      </node>
+      <node id="20" name="SRV-DMZ-PROXY" type="qemu" template="debian" image="debian-13" console="vnc" cpu="1" cpulimit="0" ram="1024" ethernet="1" uuid="0e5f9e39-8008-4a24-8f2a-59968eab333c" qemu_options="-machine type=pc,accel=kvm -vga std -usbdevice tablet -boot order=cd -cpu host" qemu_version="2.12.0" qemu_arch="x86_64" qemu_nic="virtio-net-pci" delay="0" icon="Server-2D-Linux-S.svg" config="0" left="87" top="636">
+        <interface id="0" name="e0" type="ethernet" network_id="26"/>
+      </node>
+      <node id="21" name="SRV-DMZ-MAIL" type="qemu" template="debian" image="debian-13" console="vnc" cpu="1" cpulimit="0" ram="1024" ethernet="1" uuid="6052ccfb-270b-4cd2-be69-5d9272e5490d" qemu_options="-machine type=pc,accel=kvm -vga std -usbdevice tablet -boot order=cd -cpu host" qemu_version="2.12.0" qemu_arch="x86_64" qemu_nic="virtio-net-pci" delay="0" icon="Server_mail.png" config="0" left="171" top="600">
+        <interface id="0" name="e0" type="ethernet" network_id="27"/>
+      </node>
+      <node id="23" name="SRV-DMZ-CLOUD" type="qemu" template="debian" image="debian-13" console="vnc" cpu="1" cpulimit="0" ram="2048" ethernet="1" uuid="e9760232-fc9d-4e38-9ba7-6a3c8f5d5bd0" qemu_options="-machine type=pc,accel=kvm -vga std -usbdevice tablet -boot order=cd -cpu host" qemu_version="2.12.0" qemu_arch="x86_64" qemu_nic="virtio-net-pci" delay="0" icon="Server-2D-Linux-S.svg" config="0" left="240" top="633">
+        <interface id="0" name="e0" type="ethernet" network_id="29"/>
+      </node>
+      <node id="24" name="ADM-PRA-01" type="qemu" template="debian" image="debian-13" console="vnc" cpu="1" cpulimit="0" ram="1024" ethernet="1" uuid="b14552d5-5c63-4fb2-9995-319db1a3a560" qemu_options="-machine type=pc,accel=kvm -vga std -usbdevice tablet -boot order=cd -cpu host" qemu_version="2.12.0" qemu_arch="x86_64" qemu_nic="virtio-net-pci" delay="0" icon="Server-2D-Linux-S.svg" config="0" left="768" top="24">
+        <interface id="0" name="e0" type="ethernet" network_id="30"/>
+      </node>
+      <node id="25" name="SRV-AD03" type="qemu" template="winserver" image="winserver-2019" console="vnc" cpu="2" cpulimit="0" ram="4096" ethernet="1" uuid="87d73b9c-bb3e-42e3-bf3c-558a28db309a" qemu_options="-machine type=pc,accel=kvm -cpu host,+fsgsbase -vga std -usbdevice tablet -boot order=dc -drive file=/opt/qemu/share/qemu/virtio-win-drivers.img,index=1,if=floppy,readonly" qemu_version="4.1.0" qemu_arch="x86_64" delay="0" icon="Server-2D-Windows-S.svg" config="0" left="897" top="9">
+        <interface id="0" name="e0" type="ethernet" network_id="31"/>
+      </node>
+      <node id="26" name="SRV-REPLICA-01" type="qemu" template="debian" image="debian-30g" console="vnc" cpu="1" cpulimit="0" ram="1024" ethernet="1" uuid="064c10fa-9fb6-4b3f-b07a-4af005f0f880" qemu_options="-machine type=pc,accel=kvm -vga std -usbdevice tablet -boot order=cd -cpu host" qemu_version="2.12.0" qemu_arch="x86_64" qemu_nic="virtio-net-pci" delay="0" icon="Server-2D-Linux-S.svg" config="0" left="981" top="6">
+        <interface id="0" name="e0" type="ethernet" network_id="32"/>
+      </node>
+      <node id="27" name="SRV-PRA-BACKUP" type="qemu" template="debian" image="debian-pra-backup" console="vnc" cpu="1" cpulimit="0" ram="1536" ethernet="1" uuid="fc58e5d9-7f97-490a-a4dc-eaa88d0ea066" qemu_options="-machine type=pc,accel=kvm -vga std -usbdevice tablet -boot order=cd -cpu host" qemu_version="2.12.0" qemu_arch="x86_64" qemu_nic="virtio-net-pci" delay="0" icon="Server-2D-Linux-S.svg" config="0" left="1101" top="30">
+        <interface id="0" name="e0" type="ethernet" network_id="33"/>
+      </node>
+      <node id="28" name="ADM-BS-01" type="qemu" template="debian" image="debian-13" console="vnc" cpu="1" cpulimit="0" ram="1024" ethernet="1" uuid="a54d7259-c37f-46d7-99a6-9634c774ea43" qemu_options="-machine type=pc,accel=kvm -vga std -usbdevice tablet -boot order=cd -cpu host" qemu_version="2.12.0" qemu_arch="x86_64" qemu_nic="virtio-net-pci" delay="0" icon="Server-2D-Linux-S.svg" config="0" left="756" top="642">
+        <interface id="0" name="e0" type="ethernet" network_id="34"/>
+      </node>
+      <node id="29" name="SRV-AD02" type="qemu" template="winserver" image="winserver-2019" console="vnc" cpu="2" cpulimit="0" ram="4096" ethernet="1" uuid="21b6b9ce-f5f2-469b-8499-4da1255c4616" qemu_options="-machine type=pc,accel=kvm -cpu host,+fsgsbase -vga std -usbdevice tablet -boot order=dc -drive file=/opt/qemu/share/qemu/virtio-win-drivers.img,index=1,if=floppy,readonly" qemu_version="4.1.0" qemu_arch="x86_64" delay="0" icon="Server-2D-Windows-S.svg" config="0" left="891" top="672">
+        <interface id="0" name="e0" type="ethernet" network_id="35"/>
+      </node>
+      <node id="30" name="SRV-FILE-CACHE" type="qemu" template="winserver" image="winserver-2019" console="vnc" cpu="2" cpulimit="0" ram="3072" ethernet="1" uuid="978f3a41-e98c-4ce3-bdbe-96c78021390a" qemu_options="-machine type=pc,accel=kvm -cpu host,+fsgsbase -vga std -usbdevice tablet -boot order=dc -drive file=/opt/qemu/share/qemu/virtio-win-drivers.img,index=1,if=floppy,readonly" qemu_version="4.1.0" qemu_arch="x86_64" delay="0" icon="Server-2D-Windows-S.svg" config="0" left="948" top="684">
+        <interface id="0" name="e0" type="ethernet" network_id="36"/>
+      </node>
+      <node id="31" name="SRV-ZABBIX-PROXY" type="qemu" template="debian" image="debian-13" console="vnc" cpu="1" cpulimit="0" ram="1024" ethernet="1" uuid="29142436-fb5d-4072-bf41-b4c2c6f10404" qemu_options="-machine type=pc,accel=kvm -vga std -usbdevice tablet -boot order=cd -cpu host" qemu_version="2.12.0" qemu_arch="x86_64" qemu_nic="virtio-net-pci" delay="0" icon="zabbix.png" config="0" left="1026" top="678">
+        <interface id="0" name="e0" type="ethernet" network_id="37"/>
+      </node>
+      <node id="32" name="PC-AGENCE-01" type="qemu" template="win" image="win-10" console="vnc" cpu="2" cpulimit="0" ram="3072" ethernet="1" uuid="7efbab5d-0e6c-4329-b844-4331c75b7d46" qemu_options="-machine type=pc,accel=kvm -cpu host,+pcid,+kvm_pv_unhalt,+kvm_pv_eoi,hv_spinlocks=0x1fff,hv_vapic,hv_time,hv_reset,hv_vpindex,hv_runtime,hv_relaxed,hv_synic,hv_stimer -vga std -usbdevice tablet -boot order=cd -drive file=/opt/qemu/share/qemu/virtio-win-drivers.img,index=1,if=floppy,readonly" qemu_version="4.1.0" qemu_arch="x86_64" delay="0" icon="PC-2D-Desktop-Windows-S.svg" config="0" left="1242" top="696">
+        <interface id="0" name="e0" type="ethernet" network_id="38"/>
+      </node>
+      <node id="17" name="PC-SIEGE-01" type="qemu" template="win" image="win-10" console="vnc" cpu="2" cpulimit="0" ram="3072" ethernet="1" uuid="8147a7de-1afe-4e42-a611-e05caff11016" qemu_options="-machine type=pc,accel=kvm -cpu host,+pcid,+kvm_pv_unhalt,+kvm_pv_eoi,hv_spinlocks=0x1fff,hv_vapic,hv_time,hv_reset,hv_vpindex,hv_runtime,hv_relaxed,hv_synic,hv_stimer -vga std -usbdevice tablet -boot order=cd -drive file=/opt/qemu/share/qemu/virtio-win-drivers.img,index=1,if=floppy,readonly" qemu_version="4.1.0" qemu_arch="x86_64" delay="0" icon="PC-2D-Desktop-Windows-S.svg" config="0" left="48" top="300">
+        <interface id="0" name="e0" type="ethernet" network_id="23"/>
+      </node>
+      <node id="33" name="TEL-YEALINK-01" type="qemu" template="debian" image="debian-13" console="vnc" cpu="1" cpulimit="0" ram="1024" ethernet="1" uuid="3a3db269-389c-4059-b774-0ec4046d9bba" qemu_options="-machine type=pc,accel=kvm -vga std -usbdevice tablet -boot order=cd -cpu host" qemu_version="2.12.0" qemu_arch="x86_64" qemu_nic="virtio-net-pci" delay="0" icon="Access_point2.png" config="0" left="1239" top="609">
+        <interface id="0" name="e0" type="ethernet" network_id="39"/>
+      </node>
+      <node id="15" name="SRV-BP-WIN" type="qemu" template="winserver" image="winserver-2019" console="vnc" cpu="2" cpulimit="0" ram="4096" ethernet="1" uuid="aabaa3fa-570b-4f8a-bdde-6af911a8dc60" qemu_options="-machine type=pc,accel=kvm -cpu host,+fsgsbase -vga std -usbdevice tablet -boot order=dc -drive file=/opt/qemu/share/qemu/virtio-win-drivers.img,index=1,if=floppy,readonly" qemu_version="4.1.0" qemu_arch="x86_64" delay="0" icon="Server-2D-Windows-S.svg" config="0" left="123" top="102">
+        <interface id="0" name="e0" type="ethernet" network_id="21"/>
+      </node>
+      <node id="36" name="SRV-DMZ-3CX" type="qemu" template="linux" image="linux-3cx-v20" console="vnc" cpu="2" cpulimit="0" ram="2048" ethernet="1" uuid="e786d353-134e-4682-ae73-a8396b8e1c58" firstmac="00:50:00:00:24:00" qemu_options="-machine type=pc,accel=kvm -vga std -usbdevice tablet -boot order=cd -cpu host" qemu_version="2.12.0" qemu_arch="x86_64" qemu_nic="virtio-net-pci" delay="0" icon="IPphone.png" config="0" left="327" top="636">
+        <interface id="0" name="e0" type="ethernet" network_id="28"/>
+      </node>
+      <node id="22" name="SRV-TRUENAS" type="qemu" template="linux" image="linux-truenas" console="vnc" cpu="2" cpulimit="0" ram="8192" ethernet="1" uuid="7140a575-1693-437a-8680-76a67b37bac6" firstmac="00:50:00:00:16:00" qemu_options="-machine type=pc,accel=kvm -vga std -usbdevice tablet -boot order=cd -cpu host" qemu_version="2.12.0" qemu_arch="x86_64" qemu_nic="virtio-net-pci" delay="0" icon="Server_storage.png" config="0" left="102" top="456">
+        <interface id="0" name="e0" type="ethernet" network_id="25"/>
+      </node>
+    </nodes>
+    <networks>
+      <network id="3" type="bridge" name="Net-R5iface_48" left="618" top="562" visibility="0" icon="lan.png"/>
+      <network id="4" type="bridge" name="Net-RTR-BPiface_48" left="432" top="421" visibility="0" icon="lan.png"/>
+      <network id="5" type="bridge" name="Net-RTR-PRAiface_48" left="636" top="274" visibility="0" icon="lan.png"/>
+      <network id="6" type="bridge" name="Net-RTR-BPiface_0" left="432" top="421" visibility="0" icon="lan.png"/>
+      <network id="7" type="bridge" name="Net-RTR-BPiface_16" left="432" top="421" visibility="0" icon="lan.png"/>
+      <network id="8" type="bridge" name="Net-RTR-PRAiface_16" left="720" top="274" visibility="0" icon="lan.png"/>
+      <network id="9" type="bridge" name="Net-FW-BP-01iface_2" left="288" top="292" visibility="0" icon="lan.png"/>
+      <network id="11" type="bridge" name="Net-FW-PRA-01iface_2" left="573" top="172" visibility="0" icon="lan.png"/>
+      <network id="12" type="bridge" name="Net-FW-BS-01iface_2" left="597" top="748" visibility="0" icon="lan.png"/>
+      <network id="13" type="bridge" name="Net-FW-BP-01iface_1" left="288" top="313" visibility="0" icon="lan.png"/>
+      <network id="14" type="bridge" name="Net-FW-BP-02iface_1" left="291" top="460" visibility="0" icon="lan.png"/>
+      <network id="10" type="bridge" name="VLAN10-WAN-KRK" left="401" top="322" visibility="1" icon="01-Cloud-Default.svg"/>
+      <network id="15" type="bridge" name="VLAN30-WAN-PRA" left="987" top="216" visibility="1" icon="01-Cloud-Default.svg"/>
+      <network id="16" type="bridge" name="VLAN20-WAN-BS" left="1008" top="432" visibility="1" icon="01-Cloud-Default.svg"/>
+      <network id="17" type="bridge" name="Net-FW-BS-01iface_1" left="577" top="759" visibility="0" icon="lan.png"/>
+      <network id="18" type="bridge" name="Net-FW-BS-02iface_1" left="777" top="759" visibility="0" icon="lan.png"/>
+      <network id="19" type="bridge" name="Net-FW-PRA-01iface_1" left="573" top="159" visibility="0" icon="lan.png"/>
+      <network id="20" type="bridge" name="Net-FW-PRA-02iface_1" left="773" top="159" visibility="0" icon="lan.png"/>
+      <network id="22" type="bridge" name="Net-SRV-BP-LINUXiface_0" left="219" top="301" visibility="0" icon="lan.png"/>
+      <network id="24" type="bridge" name="Net-SRV-VEEAMiface_0" left="207" top="523" visibility="0" icon="lan.png"/>
+      <network id="26" type="bridge" name="Net-SRV-DMZ-PROXYiface_0" left="348" top="724" visibility="0" icon="lan.png"/>
+      <network id="27" type="bridge" name="Net-SRV-DMZ-MAILiface_0" left="514" top="799" visibility="0" icon="lan.png"/>
+      <network id="29" type="bridge" name="Net-SRV-DMZ-CLOUDiface_0" left="555" top="799" visibility="0" icon="lan.png"/>
+      <network id="30" type="bridge" name="Net-ADM-PRA-01iface_0" left="201" top="185" visibility="0" icon="lan.png"/>
+      <network id="31" type="bridge" name="Net-SRV-AD03iface_0" left="518" top="236" visibility="0" icon="lan.png"/>
+      <network id="32" type="bridge" name="Net-SRV-REPLICA-01iface_0" left="552" top="388" visibility="0" icon="lan.png"/>
+      <network id="33" type="bridge" name="Net-SRV-PRA-BACKUPiface_0" left="791" top="501" visibility="0" icon="lan.png"/>
+      <network id="35" type="bridge" name="Net-SRV-AD02iface_0" left="837" top="747" visibility="0" icon="lan.png"/>
+      <network id="36" type="bridge" name="Net-SRV-FILE-CACHEiface_0" left="910" top="687" visibility="0" icon="lan.png"/>
+      <network id="37" type="bridge" name="Net-SRV-ZABBIX-PROXYiface_0" left="820" top="671" visibility="0" icon="lan.png"/>
+      <network id="38" type="bridge" name="Net-PC-AGENCE-01iface_0" left="942" top="778" visibility="0" icon="lan.png"/>
+      <network id="23" type="bridge" name="Net-PC-SIEGE-01iface_0" left="318" top="449" visibility="0" icon="lan.png"/>
+      <network id="39" type="bridge" name="Net-TEL-YEALINK-01iface_0" left="1008" top="509" visibility="0" icon="lan.png"/>
+      <network id="1" type="pnet1" name="Cloud1" left="1317" top="324" visibility="1" icon="01-Cloud-Default.svg"/>
+      <network id="2" type="bridge" name="Net-RTR-ISPiface_0" left="387" top="352" visibility="0" icon="lan.png"/>
+      <network id="21" type="bridge" name="Net-SRV-BP-WINiface_0" left="120" top="214" visibility="0" icon="lan.png"/>
+      <network id="34" type="bridge" name="Net-ADM-BS-01iface_0" left="457" top="682" visibility="0" icon="lan.png"/>
+      <network id="28" type="bridge" name="Net-SRV-DMZ-3CXiface_0" left="699" top="635" visibility="0" icon="lan.png"/>
+      <network id="25" type="bridge" name="Net-SRV-TRUENASiface_0" left="657" top="589" visibility="0" icon="lan.png"/>
+    </networks>
+  </topology>
+  <objects>
+    <textobjects>
+      <textobject id="1" name="square1" type="square">
+        <data>PGRpdiBpZD0iY3VzdG9tU2hhcGUxIiBjbGFzcz0iY3VzdG9tU2hhcGUgY29udGV4dC1tZW51IGp0ay1kcmFnZ2FibGUgdWktc2VsZWN0ZWUgdWktcmVzaXphYmxlIGRyYWdzdG9wcGVkIiBkYXRhLXBhdGg9IjEiIHN0eWxlPSJkaXNwbGF5OiBpbmxpbmU7IHotaW5kZXg6IDEwMDA7IHBvc2l0aW9uOiBhYnNvbHV0ZTsgbGVmdDogMThweDsgdG9wOiA2OXB4OyB3aWR0aDogNTk0LjJweDsgaGVpZ2h0OiA2NjIuMnB4OyIgd2lkdGg9IjEyMHB4IiBoZWlnaHQ9IjEyMHB4IiBuYW1lPSJzcXVhcmUxIj48c3ZnIHdpZHRoPSI1OTUiIGhlaWdodD0iNjYzIj48cmVjdCB3aWR0aD0iNTk1IiBoZWlnaHQ9IjY2MyIgZmlsbD0iIzAwZmYxZSIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2U9IiMwMDAwMDAiICI9IiI+PC9yZWN0PlNvcnJ5LCB5b3VyIGJyb3dzZXIgZG9lcyBub3Qgc3VwcG9ydCBpbmxpbmUgU1ZHLjwvc3ZnPjxkaXYgY2xhc3M9InVpLXJlc2l6YWJsZS1oYW5kbGUgdWktcmVzaXphYmxlLWUiIHN0eWxlPSJ6LWluZGV4OiA5MDsgZGlzcGxheTogYmxvY2s7Ij48L2Rpdj48ZGl2IGNsYXNzPSJ1aS1yZXNpemFibGUtaGFuZGxlIHVpLXJlc2l6YWJsZS1zIiBzdHlsZT0iei1pbmRleDogOTA7IGRpc3BsYXk6IGJsb2NrOyI+PC9kaXY+PGRpdiBjbGFzcz0idWktcmVzaXphYmxlLWhhbmRsZSB1aS1yZXNpemFibGUtc2UgdWktaWNvbiB1aS1pY29uLWdyaXBzbWFsbC1kaWFnb25hbC1zZSIgc3R5bGU9InotaW5kZXg6IDkwOyBkaXNwbGF5OiBibG9jazsiPjwvZGl2PjwvZGl2Pg==</data>
+      </textobject>
+      <textobject id="2" name="square2" type="square">
+        <data>PGRpdiBpZD0iY3VzdG9tU2hhcGUyIiBjbGFzcz0iY3VzdG9tU2hhcGUgY29udGV4dC1tZW51IGp0ay1kcmFnZ2FibGUgdWktc2VsZWN0ZWUgdWktcmVzaXphYmxlIGRyYWdzdG9wcGVkIiBkYXRhLXBhdGg9IjIiIHN0eWxlPSJkaXNwbGF5OiBpbmxpbmU7IHotaW5kZXg6IDk5OTsgcG9zaXRpb246IGFic29sdXRlOyBsZWZ0OiA2OTlweDsgdG9wOiAzcHg7IHdpZHRoOiA1MTUuMnB4OyBoZWlnaHQ6IDI4NC4ycHg7IiB3aWR0aD0iMTIwcHgiIGhlaWdodD0iMTIwcHgiIG5hbWU9InNxdWFyZTIiPjxzdmcgd2lkdGg9IjUxNiIgaGVpZ2h0PSIyODQuNiI+PHJlY3Qgd2lkdGg9IjUxNiIgaGVpZ2h0PSIyODQuNiIgZmlsbD0iI2ZmZjcwMCIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2U9IiMwMDAwMDAiICI9IiI+PC9yZWN0PlNvcnJ5LCB5b3VyIGJyb3dzZXIgZG9lcyBub3Qgc3VwcG9ydCBpbmxpbmUgU1ZHLjwvc3ZnPjxkaXYgY2xhc3M9InVpLXJlc2l6YWJsZS1oYW5kbGUgdWktcmVzaXphYmxlLWUiIHN0eWxlPSJ6LWluZGV4OiA5MDsgZGlzcGxheTogYmxvY2s7Ij48L2Rpdj48ZGl2IGNsYXNzPSJ1aS1yZXNpemFibGUtaGFuZGxlIHVpLXJlc2l6YWJsZS1zIiBzdHlsZT0iei1pbmRleDogOTA7IGRpc3BsYXk6IGJsb2NrOyI+PC9kaXY+PGRpdiBjbGFzcz0idWktcmVzaXphYmxlLWhhbmRsZSB1aS1yZXNpemFibGUtc2UgdWktaWNvbiB1aS1pY29uLWdyaXBzbWFsbC1kaWFnb25hbC1zZSIgc3R5bGU9InotaW5kZXg6IDkwOyBkaXNwbGF5OiBibG9jazsiPjwvZGl2PjwvZGl2Pg==</data>
+      </textobject>
+      <textobject id="3" name="square3" type="square">
+        <data>PGRpdiBpZD0iY3VzdG9tU2hhcGUzIiBjbGFzcz0iY3VzdG9tU2hhcGUgY29udGV4dC1tZW51IGp0ay1kcmFnZ2FibGUgdWktc2VsZWN0ZWUganRrLWRyYWctc2VsZWN0ZWQgZnJlZS1zZWxlY3RlZCB1aS1yZXNpemFibGUgZHJhZ3N0b3BwZWQiIGRhdGEtcGF0aD0iMyIgc3R5bGU9ImRpc3BsYXk6IGlubGluZTsgei1pbmRleDogOTk5OyBwb3NpdGlvbjogYWJzb2x1dGU7IGxlZnQ6IDcyOXB4OyB0b3A6IDQwNXB4OyB3aWR0aDogNjUzLjJweDsgaGVpZ2h0OiAzNjUuMnB4OyIgd2lkdGg9IjEyMHB4IiBoZWlnaHQ9IjEyMHB4IiBuYW1lPSJzcXVhcmUzIj48c3ZnIHdpZHRoPSI2NTAuOCIgaGVpZ2h0PSIzNjUuMjAwMDAwMDAwMDAwMDUiPjxyZWN0IHdpZHRoPSI2NTAuOCIgaGVpZ2h0PSIzNjUuMjAwMDAwMDAwMDAwMDUiIGZpbGw9IiMwMGUxZmYiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlPSIjMDAwMDAwIiAiPSIiPjwvcmVjdD5Tb3JyeSwgeW91ciBicm93c2VyIGRvZXMgbm90IHN1cHBvcnQgaW5saW5lIFNWRy48L3N2Zz48ZGl2IGNsYXNzPSJ1aS1yZXNpemFibGUtaGFuZGxlIHVpLXJlc2l6YWJsZS1lIiBzdHlsZT0iei1pbmRleDogOTA7IGRpc3BsYXk6IGJsb2NrOyI+PC9kaXY+PGRpdiBjbGFzcz0idWktcmVzaXphYmxlLWhhbmRsZSB1aS1yZXNpemFibGUtcyIgc3R5bGU9InotaW5kZXg6IDkwOyBkaXNwbGF5OiBibG9jazsiPjwvZGl2PjxkaXYgY2xhc3M9InVpLXJlc2l6YWJsZS1oYW5kbGUgdWktcmVzaXphYmxlLXNlIHVpLWljb24gdWktaWNvbi1ncmlwc21hbGwtZGlhZ29uYWwtc2UiIHN0eWxlPSJ6LWluZGV4OiA5MDsgZGlzcGxheTogYmxvY2s7Ij48L2Rpdj48L2Rpdj4=</data>
+      </textobject>
+      <textobject id="4" name="txt 4" type="text">
+        <data>PGRpdiBpZD0iY3VzdG9tVGV4dDQiIGNsYXNzPSJjdXN0b21TaGFwZSBjdXN0b21UZXh0IGNvbnRleHQtbWVudSBqdGstZHJhZ2dhYmxlIHVpLXJlc2l6YWJsZSBkcmFnc3RvcHBlZCIgZGF0YS1wYXRoPSI0IiBzdHlsZT0iZGlzcGxheTogaW5saW5lOyBwb3NpdGlvbjogYWJzb2x1dGU7IGxlZnQ6IDE0NHB4OyB0b3A6IDM2cHg7IGN1cnNvcjogbW92ZTsgei1pbmRleDogMTAwMTsgaGVpZ2h0OiA1Ny42cHg7IHdpZHRoOiAyODAuNTEycHg7Ij48cCBhbGlnbj0iY2VudGVyIiBzdHlsZT0idmVydGljYWwtYWxpZ246IHRvcDsgY29sb3I6IHJnYigwLCAwLCAwKTsgYmFja2dyb3VuZC1jb2xvcjogcmdiKDI1NSwgMjU1LCAyNTUpOyBmb250LXNpemU6IDI4LjhweDsgZm9udC13ZWlnaHQ6IG5vcm1hbDsiIGNvbnRlbnRlZGl0YWJsZT0iZmFsc2UiIGNsYXNzPSIiPkLDonRpbWVudCBQcmluY2lwYWw8L3A+PGRpdiBjbGFzcz0idWktcmVzaXphYmxlLWhhbmRsZSB1aS1yZXNpemFibGUtZSIgc3R5bGU9InotaW5kZXg6IDkwOyBkaXNwbGF5OiBibG9jazsiPjwvZGl2PjxkaXYgY2xhc3M9InVpLXJlc2l6YWJsZS1oYW5kbGUgdWktcmVzaXphYmxlLXMiIHN0eWxlPSJ6LWluZGV4OiA5MDsgZGlzcGxheTogYmxvY2s7Ij48L2Rpdj48ZGl2IGNsYXNzPSJ1aS1yZXNpemFibGUtaGFuZGxlIHVpLXJlc2l6YWJsZS1zZSB1aS1pY29uIHVpLWljb24tZ3JpcHNtYWxsLWRpYWdvbmFsLXNlIiBzdHlsZT0iei1pbmRleDogOTA7IGRpc3BsYXk6IGJsb2NrOyI+PC9kaXY+PC9kaXY+</data>
+      </textobject>
+      <textobject id="5" name="txt 5" type="text">
+        <data>PGRpdiBpZD0iY3VzdG9tVGV4dDUiIGNsYXNzPSJjdXN0b21TaGFwZSBjdXN0b21UZXh0IGNvbnRleHQtbWVudSBqdGstZHJhZ2dhYmxlIHVpLXJlc2l6YWJsZSBkcmFnc3RvcHBlZCIgZGF0YS1wYXRoPSI1IiBzdHlsZT0iZGlzcGxheTogaW5saW5lOyBwb3NpdGlvbjogYWJzb2x1dGU7IGxlZnQ6IDk1MXB4OyB0b3A6IDc1OXB4OyBjdXJzb3I6IG1vdmU7IHotaW5kZXg6IDEwMDE7IGhlaWdodDogNTcuNnB4OyB3aWR0aDogYXV0bzsiPjxwIGFsaWduPSJjZW50ZXIiIHN0eWxlPSJ2ZXJ0aWNhbC1hbGlnbjogdG9wOyBjb2xvcjogcmdiKDAsIDAsIDApOyBiYWNrZ3JvdW5kLWNvbG9yOiByZ2IoMjU1LCAyNTUsIDI1NSk7IGZvbnQtc2l6ZTogMjguOHB4OyBmb250LXdlaWdodDogbm9ybWFsOyIgY29udGVudGVkaXRhYmxlPSJmYWxzZSIgY2xhc3M9IiI+QsOidGltZW50IFNlY29uZGFpcmU8L3A+PGRpdiBjbGFzcz0idWktcmVzaXphYmxlLWhhbmRsZSB1aS1yZXNpemFibGUtZSIgc3R5bGU9InotaW5kZXg6IDkwOyBkaXNwbGF5OiBibG9jazsiPjwvZGl2PjxkaXYgY2xhc3M9InVpLXJlc2l6YWJsZS1oYW5kbGUgdWktcmVzaXphYmxlLXMiIHN0eWxlPSJ6LWluZGV4OiA5MDsgZGlzcGxheTogYmxvY2s7Ij48L2Rpdj48ZGl2IGNsYXNzPSJ1aS1yZXNpemFibGUtaGFuZGxlIHVpLXJlc2l6YWJsZS1zZSB1aS1pY29uIHVpLWljb24tZ3JpcHNtYWxsLWRpYWdvbmFsLXNlIiBzdHlsZT0iei1pbmRleDogOTA7IGRpc3BsYXk6IGJsb2NrOyI+PC9kaXY+PC9kaXY+</data>
+      </textobject>
+      <textobject id="6" name="txt 6" type="text">
+        <data>PGRpdiBpZD0iY3VzdG9tVGV4dDYiIGNsYXNzPSJjdXN0b21TaGFwZSBjdXN0b21UZXh0IGNvbnRleHQtbWVudSB1aS1yZXNpemFibGUganRrLWRyYWdnYWJsZSBkcmFnc3RvcHBlZCIgZGF0YS1wYXRoPSI2IiBzdHlsZT0iZGlzcGxheTogaW5saW5lOyBwb3NpdGlvbjogYWJzb2x1dGU7IGxlZnQ6IDcxMXB4OyB0b3A6IDEyM3B4OyBjdXJzb3I6IG1vdmU7IHotaW5kZXg6IDEwMDE7IHdpZHRoOiA5OS42NzVweDsgaGVpZ2h0OiA3Ny4xMzc1cHg7Ij48cCBhbGlnbj0iY2VudGVyIiBzdHlsZT0idmVydGljYWwtYWxpZ246IHRvcDsgY29sb3I6IHJnYigwLCAwLCAwKTsgYmFja2dyb3VuZC1jb2xvcjogcmdiKDI1NSwgMjU1LCAyNTUpOyBmb250LXNpemU6IDM4LjU2ODhweDsgZm9udC13ZWlnaHQ6IG5vcm1hbDsiPlBSQSAgICAgICAgPC9wPjxkaXYgY2xhc3M9InVpLXJlc2l6YWJsZS1oYW5kbGUgdWktcmVzaXphYmxlLWUiIHN0eWxlPSJ6LWluZGV4OiA5MDsiPjwvZGl2PjxkaXYgY2xhc3M9InVpLXJlc2l6YWJsZS1oYW5kbGUgdWktcmVzaXphYmxlLXMiIHN0eWxlPSJ6LWluZGV4OiA5MDsiPjwvZGl2PjxkaXYgY2xhc3M9InVpLXJlc2l6YWJsZS1oYW5kbGUgdWktcmVzaXphYmxlLXNlIHVpLWljb24gdWktaWNvbi1ncmlwc21hbGwtZGlhZ29uYWwtc2UiIHN0eWxlPSJ6LWluZGV4OiA5MDsiPjwvZGl2PjwvZGl2Pg==</data>
+      </textobject>
+    </textobjects>
+  </objects>
+</lab>

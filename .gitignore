@@ -1,0 +1,6 @@
+﻿*.qcow2
+*.vmdk
+*.iso
+*.tar.gz
+*.zip
+!topology/*.zip
